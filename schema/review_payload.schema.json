@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Human Eval Review Payload",
+  "type": "object",
+  "required": ["records"],
+  "properties": {
+    "created_at": { "type": "string" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "title"],
+        "properties": {
+          "case_id": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "metadata": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "name": { "type": "string" },
+                "label": { "type": "string" },
+                "value": {}
+              }
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "name": { "type": "string" },
+                "label": { "type": "string" },
+                "value": {}
+              }
+            }
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "src": { "type": "string" },
+                "caption": { "type": "string" },
+                "type": { "type": "string" }
+              }
+            }
+          },
+          "left": { "$ref": "#/$defs/panel" },
+          "panels": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/panel" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "panel": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "label": { "type": "string" },
+        "url": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "label": { "type": "string" },
+              "value": {}
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "text": { "type": "string" },
+              "items": { "type": "array" }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {},
+              "text": { "type": "string" },
+              "statement": { "type": "string" },
+              "support": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

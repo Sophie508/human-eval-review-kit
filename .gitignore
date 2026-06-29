@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+review.html
+annotations.json
+annotations.csv
+

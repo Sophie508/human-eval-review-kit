@@ -1,0 +1,56 @@
+{
+  "title": "Toy Verdict Comparison Review",
+  "storage_key": "toyVerdictComparisonAnnotations.v1",
+  "record_fields": [
+    {
+      "name": "gold_verdict_reasonable",
+      "label": "Gold verdict reasonable",
+      "type": "select",
+      "options": ["", "yes", "no", "unclear"]
+    },
+    {
+      "name": "pre_verdict_supported_by_pre_evidence",
+      "label": "Pre verdict supported by pre evidence",
+      "type": "select",
+      "options": ["", "yes", "partial", "no", "unclear"]
+    },
+    {
+      "name": "post_verdict_supported_by_post_evidence",
+      "label": "Post verdict supported by post evidence",
+      "type": "select",
+      "options": ["", "yes", "partial", "no", "unclear"]
+    },
+    {
+      "name": "merge_effect",
+      "label": "Merge effect",
+      "type": "select",
+      "options": ["", "helped", "harmed", "neutral", "unclear"]
+    },
+    {
+      "name": "pre_main_error_type",
+      "label": "Pre main error type",
+      "type": "select",
+      "options": ["", "missing_key_evidence", "irrelevant_evidence", "weak_evidence_support", "prediction_reasoning_error", "label_boundary_case", "gold_annotation_debatable", "other"]
+    },
+    {
+      "name": "post_main_error_type",
+      "label": "Post main error type",
+      "type": "select",
+      "options": ["", "missing_key_evidence", "irrelevant_evidence", "weak_evidence_support", "prediction_reasoning_error", "label_boundary_case", "gold_annotation_debatable", "merge_lost_information", "merge_overfocused", "other"]
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "textarea"
+    }
+  ],
+  "evidence_labels": [
+    { "value": "supports_verdict", "label": "supports" },
+    { "value": "partially_supports", "label": "partial" },
+    { "value": "does_not_support", "label": "not support" },
+    { "value": "irrelevant", "label": "irrelevant" },
+    { "value": "duplicate", "label": "duplicate" },
+    { "value": "unclear", "label": "unclear" }
+  ]
+}
+

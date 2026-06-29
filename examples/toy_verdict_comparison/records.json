@@ -1,0 +1,137 @@
+{
+  "records": [
+    {
+      "case_id": "toy_001",
+      "title": "City A introduced free bus fares in 2024.",
+      "subtitle": "A compact example with pre/post merge comparison.",
+      "tags": ["toy", "wrong_to_right", "changed"],
+      "metadata": [
+        { "name": "gold_label", "label": "Gold", "value": "Supported" },
+        { "name": "pre_label", "label": "Pre", "value": "Conflicting" },
+        { "name": "post_label", "label": "Post", "value": "Supported" }
+      ],
+      "metrics": [
+        { "name": "pre_f1", "label": "Pre F1", "value": 0.42 },
+        { "name": "post_f1", "label": "Post F1", "value": 0.78 }
+      ],
+      "left": {
+        "title": "Human Reference",
+        "label": "Supported",
+        "url": "https://example.com/fact-check/toy-001",
+        "sections": [
+          {
+            "title": "Reference evidence",
+            "items": [
+              "The city council approved free bus fares beginning in January 2024.",
+              "The public transport agency announced the new fares on its official website."
+            ]
+          },
+          {
+            "title": "Human justification",
+            "text": "The claim is supported because both the official decision and the agency announcement confirm the policy."
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": "pre_merge",
+          "title": "Ours: pre-merge",
+          "label": "Conflicting",
+          "reasoning": "The model found one source confirming the policy but treated a separate funding debate as disagreement.",
+          "metrics": [
+            { "label": "Evidence P", "value": 0.5 },
+            { "label": "Evidence R", "value": 0.5 }
+          ],
+          "evidence": [
+            {
+              "id": 0,
+              "text": "The city council approved free bus fares in January 2024.",
+              "support": "Council minutes list the free-fare policy as approved."
+            },
+            {
+              "id": 1,
+              "text": "The city debated how to fund the policy later in 2024.",
+              "support": "A later budget meeting discussed funding."
+            }
+          ]
+        },
+        {
+          "id": "post_merge",
+          "title": "Ours: post-merge",
+          "label": "Supported",
+          "reasoning": "After merge, the evidence focuses on the adopted fare policy.",
+          "metrics": [
+            { "label": "Evidence P", "value": 1.0 },
+            { "label": "Evidence R", "value": 1.0 }
+          ],
+          "evidence": [
+            {
+              "id": 0,
+              "text": "The council approved free bus fares beginning in January 2024, and the transport agency announced the policy.",
+              "support": "Council minutes and the agency announcement both confirm the policy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "toy_002",
+      "title": "A photo shows the mayor opening a new school.",
+      "subtitle": "Toy multimodal-style record with an image placeholder.",
+      "tags": ["toy", "unchanged_wrong", "image"],
+      "metadata": [
+        { "name": "gold_label", "label": "Gold", "value": "Refuted" },
+        { "name": "pre_label", "label": "Pre", "value": "Supported" },
+        { "name": "post_label", "label": "Post", "value": "Supported" }
+      ],
+      "media": [
+        {
+          "src": "https://dummyimage.com/480x300/f3eadb/25201a&text=Toy+Image",
+          "caption": "Toy image placeholder"
+        }
+      ],
+      "left": {
+        "title": "Human Reference",
+        "label": "Refuted",
+        "sections": [
+          {
+            "title": "Reference evidence",
+            "items": [
+              "The photo was taken in 2019 at a library opening, not at a school.",
+              "The person in the photo is a former mayor, not the current mayor."
+            ]
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": "pre_merge",
+          "title": "Ours: pre-merge",
+          "label": "Supported",
+          "reasoning": "The model relied on visual similarity and missed the date and event mismatch.",
+          "evidence": [
+            {
+              "id": 0,
+              "text": "The image contains a ribbon-cutting ceremony.",
+              "support": "The photo shows people cutting a ribbon."
+            }
+          ]
+        },
+        {
+          "id": "post_merge",
+          "title": "Ours: post-merge",
+          "label": "Supported",
+          "reasoning": "Merge did not change the underlying missing evidence problem.",
+          "evidence": [
+            {
+              "id": 0,
+              "text": "The image shows a ribbon-cutting ceremony.",
+              "support": "The image depicts a ribbon-cutting scene."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
